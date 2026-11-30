@@ -1,0 +1,4 @@
+pymodbus==3.6.8
+simple-pid==2.0.1
+fastapi==0.111.0
+uvicorn==0.30.1

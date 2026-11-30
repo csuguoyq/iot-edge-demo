@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  simulator:
+    build: ./simulator
+    ports:
+      - "5020:5020"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MODBUS_HOST=simulator   # 容器内用服务名通信
+      - MODBUS_PORT=502
+    depends_on:
+      - simulator
